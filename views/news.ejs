@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/news.css">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <button  class="button-74" role="button" id="screenshotButton">Take Screenshot</button>
+    <section class="articles">
+        <article>
+          <div class="article-wrapper">
+            <figure>
+              <img src="https://india.mom-gmr.org/uploads/tx_lfrogmom/media/16507-1592_import.png" alt="" />
+            </figure>
+            <div class="article-body">
+              <h2>Hindustan Times</h2>
+              <% HT.forEach(article => { %>
+              <ul>
+               <li>
+                <p>
+                  <%= article.title %>
+                </p>
+               </li>
+              </ul>
+             <% }) %>
+              <a href="https://www.hindustantimes.com" class="read-more">
+                Read more <span class="sr-only">about this is some title</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+        <article>
+      
+          <div class="article-wrapper">
+            <figure>
+              <img src="https://www.livelaw.in/cms/wp-content/uploads/2013/06/Live-Law-_final-1000x7061.jpg" alt="" />
+            </figure>
+            <div class="article-body">
+              <h2>Live Law</h2>
+              <% LL.forEach(article => { %>
+                <ul>
+                 <li>
+                  <p>
+                    <%= article.title %>
+                  </p>
+                 </li>
+                </ul>
+               <% }) %>
+              <a href="https://www.livelaw.in" class="read-more">
+                Read more <span class="sr-only">about this is some title</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+        <article>
+      
+          <div class="article-wrapper">
+            <figure>
+              <img src="https://www.mediainfoline.com/wp-content/uploads/2017/08/moneycontrol-new-logo.jpg" alt="" />
+            </figure>
+            <div class="article-body">
+              <h2>Money Control</h2>
+              <% MC.forEach(article => { %>
+                <ul>
+                 <li>
+                  <p>
+                    <%= article.title %>
+                  </p>
+                </ul>
+               <% }) %>
+              <a href="https://www.moneycontrol.com" class="read-more">
+                Read more <span class="sr-only">about this is some title</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+</body>
+
+<section class="note-section">
+  <h2>Take Your Notes</h2>
+  <textarea id="notes" placeholder="Write your notes here..."></textarea>
+  <button id="download-notes">Download Notes</button>
+</section>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const screenshotButton = document.getElementById('screenshotButton');
+      screenshotButton.addEventListener('click', function() {
+          const articlesSection = document.querySelector('.articles');
+          html2canvas(articlesSection, {
+              useCORS: true, // Enable cross-origin resource sharing for images
+              logging: true, // Enable logging for debugging
+              allowTaint: true, // Allow cross-origin images to be used
+          }).then(canvas => {
+              const link = document.createElement('a');
+              link.href = canvas.toDataURL('image/png');
+              link.download = 'screenshot.png';
+              link.click();
+          });
+      });
+  });
+
+
+  // js for the note taking section
+  document.getElementById("download-notes").addEventListener("click", function() {
+        const notes = document.getElementById("notes").value;
+        const blob = new Blob([notes], { type: "text/plain" });
+        const link = document.createElement("a");
+
+        link.href = URL.createObjectURL(blob);
+        link.download = "notes.txt";
+        link.click();
+
+        URL.revokeObjectURL(link.href);
+    });
+    
+  </script>
+</html>
